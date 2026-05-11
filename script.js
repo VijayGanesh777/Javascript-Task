@@ -1,142 +1,219 @@
-// Section 1: Variables
+// ==========================================
+// Task 1 – Predict the Output
+// ==========================================
 
-// 1
-var a = 10;
-a = 15;
-console.log(a); // 15
+console.log("===== Task 1 =====");
 
-// 2
-// let b = 20;
-// let b = 30;
-// Error: Identifier 'b' has already been declared
+console.log("10" + 5);          
+console.log(typeof ("10" + 5));
 
-// 3
-const c = 50;
-console.log(c); // 50
+console.log(10 + true);         
+console.log(typeof (10 + true));
 
-// 4
-// const x = 10;
-// x = 20;
-// Error: Assignment to constant variable
+console.log(false + null);      
+console.log(typeof (false + null));
 
-// 5
-var p = 5;
-var p = 10;
-console.log(p); // 10
+console.log("Hello" + undefined);
+console.log(typeof ("Hello" + undefined));
 
-// 6
-let q = 25;
-q = q + 10;
-console.log(q); // 35
-
-// 7
-const r = 7;
-console.log(r + 3); // 10
-
-// 8
-let aa = 10;
+console.log([1,2] + 5);         
+console.log(typeof ([1,2] + 5));
 
 
-// Section 2: Console Methods
+// ==========================================
+// Task 2 – Implicit Type Casting
+// ==========================================
 
-console.log("Normal Output");
-console.warn("Warning Message");
-console.error("Error Message");
+console.log("===== Task 2 =====");
 
-// console.clear();
+// String + Number
+let ex1 = "Age: " + 25;
+console.log(ex1);
+console.log(typeof ex1);
 
+// Boolean + Number
+let ex2 = true + 10;
+console.log(ex2);
+console.log(typeof ex2);
 
-// Section 3: Data Types
+// Array + String
+let ex3 = [1,2,3] + " Numbers";
+console.log(ex3);
+console.log(typeof ex3);
 
-let a1 = "hello";
-console.log(typeof a1); // string
+// Object + Number
+let ex4 = {} + 5;
+console.log(ex4);
+console.log(typeof ex4);
 
-let b1 = 100;
-console.log(typeof b1); // number
-
-let c1 = false;
-console.log(typeof c1); // boolean
-
-let d1;
-console.log(d1); // undefined
-
-console.log(typeof null); // object
-
-console.log(Number("25")); // 25
-
-
-// Section 4: Arrays
-
-let fruits = ["apple", "banana", "mango"];
-
-let arr1 = ["a", "b", "c"];
-console.log(arr1[1]); // b
-
-let arr2 = ["x", "y", "z"];
-console.log(arr2[arr2.length - 1]); // z
-
-console.log(arr1[0]); // first element
-
-let arr3 = ["apple", "banana"];
-console.log(arr3.length); // 2
-
-arr3.push("mango");
-console.log(arr3);
+// Null + Number
+let ex5 = null + 20;
+console.log(ex5);
+console.log(typeof ex5);
 
 
-// Section 5: Objects
+// ==========================================
+// Task 3 – Explicit Type Casting
+// ==========================================
 
-let person = {
-  name: "Naveen",
-  age: 25
-};
+console.log("===== Task 3 =====");
 
-let obj1 = { name: "Naveen" };
-console.log(obj1.name); // Naveen
-
-let obj2 = {
-  fruits: ["apple", "banana"]
-};
-
-console.log(obj2.fruits[1]); // banana
-
-console.log(obj2.fruits[obj2.fruits.length - 1]);
+console.log(Number("500"));     
+console.log(Number(true));      
+console.log(Number(false));     
+console.log(Number(null));      
+console.log(Number("abc"));     
+console.log(Number([100]));     
 
 
-// Section 6: Arithmetic Operators
+// ==========================================
+// Task 4 – Boolean Constructor
+// ==========================================
 
-console.log(5 + 3); // 8
-console.log(10 % 3); // 1
-console.log(2 ** 3); // 8
-console.log(10 / 2); // 5
+console.log("===== Task 4 =====");
 
-
-// Section 7: Increment / Decrement
-
-let a2 = 5;
-a2++;
-console.log(a2); // 6
-
-let b2 = 5;
-let c2 = b2++;
-console.log(b2, c2); // 6 5
-
-let x2 = 5;
-let y2 = ++x2;
-console.log(x2, y2); // 6 6
-
-let m = 3;
-let n = m--;
-console.log(m, n); // 2 3
+console.log(Boolean(""));           
+console.log(Boolean("javascript")); 
+console.log(Boolean(0));            
+console.log(Boolean(1));            
+console.log(Boolean(null));         
+console.log(Boolean(undefined));    
+console.log(Boolean([]));           
+console.log(Boolean({}));           
 
 
-// Section 8: Comparison & Logical
+// ==========================================
+// Task 5 – Student Pass or Fail
+// ==========================================
 
-console.log(5 == "5"); // true
-console.log(5 === "5"); // false
-console.log(true && false || true); // true
+console.log("===== Task 5 =====");
+
+let mark = 45;
+
+if (mark > 35) {
+  console.log("Pass");
+} else {
+  console.log("Fail");
+}
 
 
-// Section 9: Ternary
+// ==========================================
+// Task 6 – Voting Eligibility
+// ==========================================
 
-5 > 3 ? console.log("Yes") : console.log("No");
+console.log("===== Task 6 =====");
+
+let age = 20;
+
+if (age >= 18) {
+  console.log("Eligible");
+} else {
+  console.log("Not Eligible");
+}
+
+
+// ==========================================
+// Task 7 – Greatest Number
+// ==========================================
+
+console.log("===== Task 7 =====");
+
+let a = 50;
+let b = 80;
+let c = 30;
+
+if (a > b && a > c) {
+  console.log(a + " is greatest");
+} else if (b > a && b > c) {
+  console.log(b + " is greatest");
+} else {
+  console.log(c + " is greatest");
+}
+
+
+// ==========================================
+// Task 8 – Traffic Light System
+// ==========================================
+
+console.log("===== Task 8 =====");
+
+let signal = "red";
+
+switch(signal) {
+  case "red":
+    console.log("Stop");
+    break;
+
+  case "yellow":
+    console.log("Ready");
+    break;
+
+  case "green":
+    console.log("Go");
+    break;
+
+  default:
+    console.log("Invalid Signal");
+}
+
+
+// ==========================================
+// Task 9 – Login System
+// ==========================================
+
+console.log("===== Task 9 =====");
+
+let username = "admin";
+let password = "1234";
+
+if (username === "admin") {
+
+  if (password === "1234") {
+    console.log("Login Success");
+  } else {
+    console.log("Invalid Password");
+  }
+
+} else {
+  console.log("Invalid Username");
+}
+
+
+// ==========================================
+// Task 10 – Session Finder
+// ==========================================
+
+console.log("===== Task 10 =====");
+
+let hour = 14;
+
+if (hour >= 1 && hour <= 12) {
+  console.log("Morning");
+
+} else if (hour >= 13 && hour <= 15) {
+  console.log("Afternoon");
+
+} else if (hour >= 16 && hour <= 19) {
+  console.log("Evening");
+
+} else if (hour >= 20 && hour <= 24) {
+  console.log("Night");
+
+} else {
+  console.log("Invalid Hour");
+}
+
+
+// ==========================================
+// Bonus Challenge 🔥
+// ==========================================
+
+console.log("===== Bonus Challenge =====");
+
+console.log(true + true);       
+console.log("5" - 2);           
+console.log("5" + 2);           
+console.log(null + 1);          
+console.log(undefined + 1);     
+console.log(Boolean(" "));      
+console.log(Number(true));      
