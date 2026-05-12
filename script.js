@@ -1,142 +1,176 @@
-// Section 1: Variables
+// 1. Print Numbers
+console.log("1. Print Numbers from 1 to 20");
 
-// 1
-var a = 10;
-a = 15;
-console.log(a); // 15
-
-// 2
-// let b = 20;
-// let b = 30;
-// Error: Identifier 'b' has already been declared
-
-// 3
-const c = 50;
-console.log(c); // 50
-
-// 4
-// const x = 10;
-// x = 20;
-// Error: Assignment to constant variable
-
-// 5
-var p = 5;
-var p = 10;
-console.log(p); // 10
-
-// 6
-let q = 25;
-q = q + 10;
-console.log(q); // 35
-
-// 7
-const r = 7;
-console.log(r + 3); // 10
-
-// 8
-let aa = 10;
+for(let i = 1; i <= 20; i++) {
+    console.log(i);
+}
 
 
-// Section 2: Console Methods
+// 2. Odd Numbers
+console.log("2. Odd Numbers from 1 to 50");
 
-console.log("Normal Output");
-console.warn("Warning Message");
-console.error("Error Message");
-
-// console.clear();
-
-
-// Section 3: Data Types
-
-let a1 = "hello";
-console.log(typeof a1); // string
-
-let b1 = 100;
-console.log(typeof b1); // number
-
-let c1 = false;
-console.log(typeof c1); // boolean
-
-let d1;
-console.log(d1); // undefined
-
-console.log(typeof null); // object
-
-console.log(Number("25")); // 25
+for(let i = 1; i <= 50; i++) {
+    if(i % 2 !== 0) {
+        console.log(i);
+    }
+}
 
 
-// Section 4: Arrays
+// 3. Multiplication Table
+console.log("3. Multiplication Table of 7");
 
-let fruits = ["apple", "banana", "mango"];
-
-let arr1 = ["a", "b", "c"];
-console.log(arr1[1]); // b
-
-let arr2 = ["x", "y", "z"];
-console.log(arr2[arr2.length - 1]); // z
-
-console.log(arr1[0]); // first element
-
-let arr3 = ["apple", "banana"];
-console.log(arr3.length); // 2
-
-arr3.push("mango");
-console.log(arr3);
+for(let i = 1; i <= 10; i++) {
+    console.log("7 x " + i + " = " + (7 * i));
+}
 
 
-// Section 5: Objects
+// 4. Reverse Counting
+console.log("4. Reverse Counting from 20 to 1");
 
-let person = {
-  name: "Naveen",
-  age: 25
+let count = 20;
+
+while(count >= 1) {
+    console.log(count);
+    count--;
+}
+
+
+// 5. Sum of Numbers
+console.log("5. Sum of Numbers from 1 to 100");
+
+let sum = 0;
+
+for(let i = 1; i <= 100; i++) {
+    sum = sum + i;
+}
+
+console.log("Total Sum = " + sum);
+
+
+// 6. Array Loop
+console.log("6. Array Loop");
+
+let fruits = ["apple", "banana", "orange", "grapes"];
+
+for(let i = 0; i < fruits.length; i++) {
+    console.log(fruits[i]);
+}
+
+
+// 7. Count Even Numbers
+console.log("7. Count Even Numbers between 1 to 50");
+
+let evenCount = 0;
+
+for(let i = 1; i <= 50; i++) {
+    if(i % 2 === 0) {
+        evenCount++;
+    }
+}
+
+console.log("Total Even Numbers = " + evenCount);
+
+
+// 8. Star Pattern
+console.log("8. Star Pattern");
+
+for(let i = 1; i <= 5; i++) {
+    let star = "";
+
+    for(let j = 1; j <= i; j++) {
+        star = star + "*";
+    }
+
+    console.log(star);
+}
+
+
+// 9. Simple Function
+console.log("9. Simple Function");
+
+function welcome() {
+    console.log("Welcome to JavaScript");
+}
+
+welcome();
+
+
+// 10. Function with Parameter
+console.log("10. Function with Parameter");
+
+function greet(name) {
+    console.log("Hello " + name);
+}
+
+greet("Naveen");
+
+
+// 11. Add Two Numbers
+console.log("11. Add Two Numbers");
+
+function add(a, b) {
+    return a + b;
+}
+
+console.log(add(10, 20));
+
+
+// 12. Salary Bonus
+console.log("12. Salary Bonus");
+
+function salaryBonus(salary, bonus) {
+    return salary + bonus;
+}
+
+let totalSalary = salaryBonus(50000, 5000);
+
+console.log("Total Salary = " + totalSalary);
+
+
+// 13. Object Loop
+console.log("13. Object Loop");
+
+let student = {
+    name : "Rahul",
+    course : "JavaScript",
+    marks : 95
 };
 
-let obj1 = { name: "Naveen" };
-console.log(obj1.name); // Naveen
+for(let key in student) {
+    console.log(key + " : " + student[key]);
+}
 
-let obj2 = {
-  fruits: ["apple", "banana"]
+
+// 14. Find Largest Number
+console.log("14. Find Largest Number");
+
+function largest(num1, num2) {
+    if(num1 > num2) {
+        return num1;
+    } else {
+        return num2;
+    }
+}
+
+console.log(largest(10, 50));
+
+
+// 15. Mini Employee Task
+console.log("15. Mini Employee Task");
+
+let employee = {
+    name : "Arun",
+    department : "IT",
+    salary : 40000
 };
 
-console.log(obj2.fruits[1]); // banana
+function addEmployeeBonus(salary, bonus) {
+    return salary + bonus;
+}
 
-console.log(obj2.fruits[obj2.fruits.length - 1]);
+let finalSalary = addEmployeeBonus(employee.salary, 5000);
 
-
-// Section 6: Arithmetic Operators
-
-console.log(5 + 3); // 8
-console.log(10 % 3); // 1
-console.log(2 ** 3); // 8
-console.log(10 / 2); // 5
-
-
-// Section 7: Increment / Decrement
-
-let a2 = 5;
-a2++;
-console.log(a2); // 6
-
-let b2 = 5;
-let c2 = b2++;
-console.log(b2, c2); // 6 5
-
-let x2 = 5;
-let y2 = ++x2;
-console.log(x2, y2); // 6 6
-
-let m = 3;
-let n = m--;
-console.log(m, n); // 2 3
-
-
-// Section 8: Comparison & Logical
-
-console.log(5 == "5"); // true
-console.log(5 === "5"); // false
-console.log(true && false || true); // true
-
-
-// Section 9: Ternary
-
-5 > 3 ? console.log("Yes") : console.log("No");
+console.log("Employee Name : " + employee.name);
+console.log("Department : " + employee.department);
+console.log("Salary : " + employee.salary);
+console.log("Salary after bonus : " + finalSalary);
