@@ -1,142 +1,294 @@
-// Section 1: Variables
+// ==========================================
+// Task 1 — Basic Function
+// ==========================================
 
-// 1
-var a = 10;
-a = 15;
-console.log(a); // 15
+function welcomeUser(name){
+    console.log("Welcome " + name);
+}
 
-// 2
-// let b = 20;
-// let b = 30;
-// Error: Identifier 'b' has already been declared
-
-// 3
-const c = 50;
-console.log(c); // 50
-
-// 4
-// const x = 10;
-// x = 20;
-// Error: Assignment to constant variable
-
-// 5
-var p = 5;
-var p = 10;
-console.log(p); // 10
-
-// 6
-let q = 25;
-q = q + 10;
-console.log(q); // 35
-
-// 7
-const r = 7;
-console.log(r + 3); // 10
-
-// 8
-let aa = 10;
+welcomeUser("Naveen");
 
 
-// Section 2: Console Methods
+// ==========================================
+// Task 2 — Parameter + Return
+// ==========================================
 
-console.log("Normal Output");
-console.warn("Warning Message");
-console.error("Error Message");
+function squareNumber(num){
+    return num * num;
+}
 
-// console.clear();
-
-
-// Section 3: Data Types
-
-let a1 = "hello";
-console.log(typeof a1); // string
-
-let b1 = 100;
-console.log(typeof b1); // number
-
-let c1 = false;
-console.log(typeof c1); // boolean
-
-let d1;
-console.log(d1); // undefined
-
-console.log(typeof null); // object
-
-console.log(Number("25")); // 25
+console.log(squareNumber(5));
 
 
-// Section 4: Arrays
+// ==========================================
+// Task 3 — Object Function
+// ==========================================
 
-let fruits = ["apple", "banana", "mango"];
-
-let arr1 = ["a", "b", "c"];
-console.log(arr1[1]); // b
-
-let arr2 = ["x", "y", "z"];
-console.log(arr2[arr2.length - 1]); // z
-
-console.log(arr1[0]); // first element
-
-let arr3 = ["apple", "banana"];
-console.log(arr3.length); // 2
-
-arr3.push("mango");
-console.log(arr3);
-
-
-// Section 5: Objects
-
-let person = {
-  name: "Naveen",
-  age: 25
+const employee = {
+    name : "Rahul",
+    salary : 50000
 };
 
-let obj1 = { name: "Naveen" };
-console.log(obj1.name); // Naveen
+function employeeBonus(bonus){
 
-let obj2 = {
-  fruits: ["apple", "banana"]
+    console.log(employee.name);
+
+    console.log(employee.salary + bonus);
+}
+
+employeeBonus(5000);
+
+
+// ==========================================
+// Task 4 — Scope Checking
+// ==========================================
+
+function checkScope(){
+
+    if(true){
+
+        var a = 10;
+        let b = 20;
+        const c = 30;
+
+        console.log(a);
+        console.log(b);
+        console.log(c);
+    }
+
+    // var works inside function
+    console.log(a);
+
+    // let and const give error outside block
+
+    // console.log(b);
+    // console.log(c);
+}
+
+checkScope();
+
+
+// ==========================================
+// Task 5 — Arrow Function
+// ==========================================
+
+const add = (a,b) => {
+    console.log(a + b);
 };
 
-console.log(obj2.fruits[1]); // banana
-
-console.log(obj2.fruits[obj2.fruits.length - 1]);
+add(5,3);
 
 
-// Section 6: Arithmetic Operators
+// ==========================================
+// Task 6 — Callback Function
+// ==========================================
 
-console.log(5 + 3); // 8
-console.log(10 % 3); // 1
-console.log(2 ** 3); // 8
-console.log(10 / 2); // 5
+function multiply(a,b){
+    return a * b;
+}
 
+function calculator(callback,num1,num2){
 
-// Section 7: Increment / Decrement
+    console.log(callback(num1,num2));
+}
 
-let a2 = 5;
-a2++;
-console.log(a2); // 6
-
-let b2 = 5;
-let c2 = b2++;
-console.log(b2, c2); // 6 5
-
-let x2 = 5;
-let y2 = ++x2;
-console.log(x2, y2); // 6 6
-
-let m = 3;
-let n = m--;
-console.log(m, n); // 2 3
+calculator(multiply,5,2);
 
 
-// Section 8: Comparison & Logical
+// ==========================================
+// Task 7 — Generator Function
+// ==========================================
 
-console.log(5 == "5"); // true
-console.log(5 === "5"); // false
-console.log(true && false || true); // true
+function* offers(){
+
+    yield "50% OFF";
+
+    yield "Free Delivery";
+
+    yield "Cashback";
+}
+
+const data = offers();
+
+console.log(data.next().value);
+
+console.log(data.next().value);
+
+console.log(data.next().value);
 
 
-// Section 9: Ternary
+// ==========================================
+// Task 8 — Default Parameter
+// ==========================================
 
-5 > 3 ? console.log("Yes") : console.log("No");
+function student(name,course = "JavaScript"){
+
+    console.log(name);
+
+    console.log(course);
+}
+
+student("Rahul");
+
+student("Navi","React");
+
+
+// ==========================================
+// Task 9 — Currying
+// ==========================================
+
+function multi(a){
+
+    return function(b){
+
+        return function(c){
+
+            return a * b * c;
+        };
+    };
+}
+
+console.log(multi(2)(3)(4));
+
+
+// ==========================================
+// Task 10 — Spread Operator
+// ==========================================
+
+const arr1 = [1,2,3];
+
+const arr2 = [4,5,6];
+
+const mergedArray = [...arr1, ...arr2];
+
+console.log(mergedArray);
+
+
+// ==========================================
+// Task 11 — Object Spread
+// ==========================================
+
+const obj1 = {
+    name : "Navi"
+};
+
+const obj2 = {
+    role : "Developer"
+};
+
+const mergedObject = {
+    ...obj1,
+    ...obj2
+};
+
+console.log(mergedObject);
+
+
+// ==========================================
+// Task 12 — Rest Operator
+// ==========================================
+
+function numbers(...num){
+
+    console.log(num);
+
+    let sum = 0;
+
+    for(let value of num){
+
+        sum += value;
+    }
+
+    console.log(sum);
+}
+
+numbers(1,2,3,4);
+
+
+// ==========================================
+// Mini Challenge 🔥
+// Student Management System
+// ==========================================
+
+let students = [];
+
+
+// Add Student
+function addStudent(name,marks){
+
+    const student = {
+        name,
+        marks
+    };
+
+    students = [...students, student];
+}
+
+
+// Print Students
+function printStudents(){
+
+    console.log("Student List");
+
+    students.forEach((student,index) => {
+
+        console.log(index + 1, student.name, student.marks);
+    });
+}
+
+
+// Callback Function
+function calculateMarks(callback){
+
+    students.forEach(student => {
+
+        callback(student);
+    });
+}
+
+
+// Bonus Marks
+function bonusMarks(student){
+
+    student.marks += 5;
+}
+
+
+// Rest Operator
+function totalMarks(...marks){
+
+    let total = 0;
+
+    for(let mark of marks){
+
+        total += mark;
+    }
+
+    return total;
+}
+
+
+// Add Students
+addStudent("Rahul",80);
+
+addStudent("Navi",75);
+
+addStudent("Kumar",90);
+
+
+// Print Students
+printStudents();
+
+
+// Add Bonus Marks
+calculateMarks(bonusMarks);
+
+console.log("After Bonus");
+
+printStudents();
+
+
+// Total Marks
+console.log("Total Marks");
+
+console.log(totalMarks(80,75,90));
