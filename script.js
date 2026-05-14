@@ -1,142 +1,191 @@
-// Section 1: Variables
+// ===============================
+// Task 1 — Student Registration Form
+// ===============================
 
-// 1
-var a = 10;
-a = 15;
-console.log(a); // 15
+console.log("===== Task 1 =====");
 
-// 2
-// let b = 20;
-// let b = 30;
-// Error: Identifier 'b' has already been declared
+let studentName = prompt("Enter Student Name:");
+let department = prompt("Enter Department:");
+let age = prompt("Enter Age:");
 
-// 3
-const c = 50;
-console.log(c); // 50
-
-// 4
-// const x = 10;
-// x = 20;
-// Error: Assignment to constant variable
-
-// 5
-var p = 5;
-var p = 10;
-console.log(p); // 10
-
-// 6
-let q = 25;
-q = q + 10;
-console.log(q); // 35
-
-// 7
-const r = 7;
-console.log(r + 3); // 10
-
-// 8
-let aa = 10;
+console.log(`
+Welcome ${studentName}
+Department: ${department}
+Age: ${age}
+`);
 
 
-// Section 2: Console Methods
+// ===============================
+// Task 2 — ATM Withdrawal System
+// ===============================
 
-console.log("Normal Output");
-console.warn("Warning Message");
-console.error("Error Message");
+console.log("===== Task 2 =====");
 
-// console.clear();
+let balance = 10000;
+let withdrawAmount = Number(prompt("Enter Withdrawal Amount:"));
 
-
-// Section 3: Data Types
-
-let a1 = "hello";
-console.log(typeof a1); // string
-
-let b1 = 100;
-console.log(typeof b1); // number
-
-let c1 = false;
-console.log(typeof c1); // boolean
-
-let d1;
-console.log(d1); // undefined
-
-console.log(typeof null); // object
-
-console.log(Number("25")); // 25
+if (withdrawAmount >= 100 && withdrawAmount <= balance) {
+    console.log("Transaction Successful");
+} else if (withdrawAmount < 100) {
+    console.log("Minimum Withdrawal is 100");
+} else {
+    console.log("Insufficient Balance");
+}
 
 
-// Section 4: Arrays
+// ===============================
+// Task 3 — Swiggy Discount Checker
+// ===============================
 
-let fruits = ["apple", "banana", "mango"];
+console.log("===== Task 3 =====");
 
-let arr1 = ["a", "b", "c"];
-console.log(arr1[1]); // b
+let orderAmount = Number(prompt("Enter Order Amount:"));
 
-let arr2 = ["x", "y", "z"];
-console.log(arr2[arr2.length - 1]); // z
+let deliveryMessage =
+    orderAmount > 499
+        ? "Free Delivery Available"
+        : "Delivery Charges Applied";
 
-console.log(arr1[0]); // first element
-
-let arr3 = ["apple", "banana"];
-console.log(arr3.length); // 2
-
-arr3.push("mango");
-console.log(arr3);
+console.log(deliveryMessage);
 
 
-// Section 5: Objects
+// ===============================
+// Task 4 — Instagram Login System
+// ===============================
 
-let person = {
-  name: "Naveen",
-  age: 25
+console.log("===== Task 4 =====");
+
+let username = prompt("Enter Username:");
+
+if (username === "admin") {
+
+    let password = prompt("Enter Password:");
+
+    if (password === "1234") {
+        console.log("Login Success");
+    } else {
+        console.log("Wrong Password");
+    }
+
+} else {
+    console.log("Invalid Username");
+}
+
+
+// ===============================
+// Task 5 — Traffic Signal System
+// ===============================
+
+console.log("===== Task 5 =====");
+
+let signal = prompt("Enter Signal Color (red/yellow/green):");
+
+switch(signal.toLowerCase()) {
+
+    case "red":
+        console.log("STOP");
+        break;
+
+    case "yellow":
+        console.log("READY");
+        break;
+
+    case "green":
+        console.log("GO");
+        break;
+
+    default:
+        console.log("Invalid Signal");
+}
+
+
+// ===============================
+// Task 6 — Employee Salary Calculator
+// ===============================
+
+console.log("===== Task 6 =====");
+
+function salaryCalculation(basicSalary, bonus) {
+    return basicSalary + bonus;
+}
+
+let totalSalary = salaryCalculation(25000, 5000);
+
+console.log("Total Salary:", totalSalary);
+
+
+// ===============================
+// Task 7 — E-Commerce Cart Total
+// ===============================
+
+console.log("===== Task 7 =====");
+
+let prices = [100, 200, 300, 400];
+
+let total = 0;
+
+for (let i = 0; i < prices.length; i++) {
+    total += prices[i];
+}
+
+let average = total / prices.length;
+
+console.log("Total Price:", total);
+console.log("Average Price:", average);
+
+
+// ===============================
+// Task 8 — WhatsApp Contact Book
+// ===============================
+
+console.log("===== Task 8 =====");
+
+let contact = {
+    name: "Naveen",
+    phone: "9876543210",
+    status: "Online"
 };
 
-let obj1 = { name: "Naveen" };
-console.log(obj1.name); // Naveen
-
-let obj2 = {
-  fruits: ["apple", "banana"]
-};
-
-console.log(obj2.fruits[1]); // banana
-
-console.log(obj2.fruits[obj2.fruits.length - 1]);
+for (let key in contact) {
+    console.log(key + " : " + contact[key]);
+}
 
 
-// Section 6: Arithmetic Operators
+// ===============================
+// Task 9 — Movie Ticket Booking
+// ===============================
 
-console.log(5 + 3); // 8
-console.log(10 % 3); // 1
-console.log(2 ** 3); // 8
-console.log(10 / 2); // 5
+console.log("===== Task 9 =====");
 
+function payment() {
+    console.log("Payment Successful");
+}
 
-// Section 7: Increment / Decrement
+function bookTicket(callback) {
+    console.log("Ticket Booking Completed");
+    callback();
+}
 
-let a2 = 5;
-a2++;
-console.log(a2); // 6
-
-let b2 = 5;
-let c2 = b2++;
-console.log(b2, c2); // 6 5
-
-let x2 = 5;
-let y2 = ++x2;
-console.log(x2, y2); // 6 6
-
-let m = 3;
-let n = m--;
-console.log(m, n); // 2 3
+bookTicket(payment);
 
 
-// Section 8: Comparison & Logical
+// ===============================
+// Task 10 — Food Delivery Time Tracker
+// ===============================
 
-console.log(5 == "5"); // true
-console.log(5 === "5"); // false
-console.log(true && false || true); // true
+console.log("===== Task 10 =====");
 
+function* deliveryTracker() {
 
-// Section 9: Ternary
+    yield "Order Confirmed";
+    yield "Preparing Food";
+    yield "Out for Delivery";
+    yield "Delivered";
+}
 
-5 > 3 ? console.log("Yes") : console.log("No");
+let order = deliveryTracker();
+
+console.log(order.next().value);
+console.log(order.next().value);
+console.log(order.next().value);
+console.log(order.next().value);
