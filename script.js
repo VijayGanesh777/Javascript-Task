@@ -1,142 +1,95 @@
-// Section 1: Variables
-
-// 1
-var a = 10;
-a = 15;
-console.log(a); // 15
-
-// 2
-// let b = 20;
-// let b = 30;
-// Error: Identifier 'b' has already been declared
-
-// 3
-const c = 50;
-console.log(c); // 50
-
-// 4
-// const x = 10;
-// x = 20;
-// Error: Assignment to constant variable
-
-// 5
-var p = 5;
-var p = 10;
-console.log(p); // 10
-
-// 6
-let q = 25;
-q = q + 10;
-console.log(q); // 35
-
-// 7
-const r = 7;
-console.log(r + 3); // 10
-
-// 8
-let aa = 10;
+// ==========================================
+// 5 Real-Time JavaScript Questions
+// Topic : Array + Object + HOF + Spread
+// ==========================================
 
 
-// Section 2: Console Methods
 
-console.log("Normal Output");
-console.warn("Warning Message");
-console.error("Error Message");
+// ==========================================
+// 1. Student Attendance System
+// ==========================================
 
-// console.clear();
+let presentStudents = ["Vijay", "Arun", "Kiran"];
+let absentStudents = ["Rahul", "Sneha"];
 
+let allStudents = [...presentStudents, ...absentStudents];
 
-// Section 3: Data Types
+allStudents.push("Naveen");
 
-let a1 = "hello";
-console.log(typeof a1); // string
-
-let b1 = 100;
-console.log(typeof b1); // number
-
-let c1 = false;
-console.log(typeof c1); // boolean
-
-let d1;
-console.log(d1); // undefined
-
-console.log(typeof null); // object
-
-console.log(Number("25")); // 25
+console.log("1. Student Attendance System");
+console.log(allStudents);
 
 
-// Section 4: Arrays
 
-let fruits = ["apple", "banana", "mango"];
+// ==========================================
+// 2. E-Commerce Cart
+// ==========================================
 
-let arr1 = ["a", "b", "c"];
-console.log(arr1[1]); // b
-
-let arr2 = ["x", "y", "z"];
-console.log(arr2[arr2.length - 1]); // z
-
-console.log(arr1[0]); // first element
-
-let arr3 = ["apple", "banana"];
-console.log(arr3.length); // 2
-
-arr3.push("mango");
-console.log(arr3);
-
-
-// Section 5: Objects
-
-let person = {
-  name: "Naveen",
-  age: 25
+let mobile = {
+    brand: "Samsung",
+    price: 25000
 };
 
-let obj1 = { name: "Naveen" };
-console.log(obj1.name); // Naveen
-
-let obj2 = {
-  fruits: ["apple", "banana"]
+let charger = {
+    type: "Fast Charger",
+    warranty: "1 Year"
 };
 
-console.log(obj2.fruits[1]); // banana
+let cart = {
+    ...mobile,
+    ...charger,
+    deliveryDate: "20-May-2026"
+};
 
-console.log(obj2.fruits[obj2.fruits.length - 1]);
-
-
-// Section 6: Arithmetic Operators
-
-console.log(5 + 3); // 8
-console.log(10 % 3); // 1
-console.log(2 ** 3); // 8
-console.log(10 / 2); // 5
+console.log("\n2. E-Commerce Cart");
+console.log(cart);
 
 
-// Section 7: Increment / Decrement
 
-let a2 = 5;
-a2++;
-console.log(a2); // 6
+// ==========================================
+// 3. Food Delivery App
+// ==========================================
 
-let b2 = 5;
-let c2 = b2++;
-console.log(b2, c2); // 6 5
+function orderFood(...items) {
 
-let x2 = 5;
-let y2 = ++x2;
-console.log(x2, y2); // 6 6
+    console.log("\n3. Food Delivery App");
 
-let m = 3;
-let n = m--;
-console.log(m, n); // 2 3
+    console.log("Total items ordered:", items.length);
 
+    console.log("First item:", items[0]);
 
-// Section 8: Comparison & Logical
+    console.log("Last item:", items[items.length - 1]);
+}
 
-console.log(5 == "5"); // true
-console.log(5 === "5"); // false
-console.log(true && false || true); // true
+orderFood("Pizza", "Burger", "Pasta", "Sandwich");
 
 
-// Section 9: Ternary
 
-5 > 3 ? console.log("Yes") : console.log("No");
+// ==========================================
+// 4. Employee Salary Filter
+// ==========================================
+
+let employees = [
+    { name: "Arun", salary: 45000 },
+    { name: "Vijay", salary: 60000 },
+    { name: "Kiran", salary: 75000 },
+    { name: "Rahul", salary: 30000 }
+];
+
+let highSalaryEmployees = employees.filter(employee => employee.salary > 50000);
+
+console.log("\n4. Employee Salary Filter");
+console.log(highSalaryEmployees);
+
+
+
+// ==========================================
+// 5. Online Game Score Board
+// ==========================================
+
+let scores = [100, 200, 150, 250, 300];
+
+let totalScore = scores.reduce((total, score) => total + score, 0);
+
+console.log("\n5. Online Game Score Board");
+console.log("Total Score:", totalScore);
