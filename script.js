@@ -1,219 +1,157 @@
-// ==========================================
-// Task 1 – Predict the Output
-// ==========================================
+const API_URL = "https://fakestoreapi.com/products";
 
-console.log("===== Task 1 =====");
+const productsContainer = document.getElementById("productsContainer");
+const message = document.getElementById("message");
+const searchInput = document.getElementById("searchInput");
+const cartCount = document.getElementById("cartCount");
+const cartItems = document.getElementById("cartItems");
+const totalPrice = document.getElementById("totalPrice");
 
-console.log("10" + 5);          
-console.log(typeof ("10" + 5));
+let allProducts = [];
+let cart = [];
 
-console.log(10 + true);         
-console.log(typeof (10 + true));
+// Fetch Products
+async function fetchProducts() {
+  try {
+    message.innerText = "Loading...";
 
-console.log(false + null);      
-console.log(typeof (false + null));
+    const response = await fetch(API_URL);
 
-console.log("Hello" + undefined);
-console.log(typeof ("Hello" + undefined));
+    if (!response.ok) {
+      throw new Error("API Error");
+    }
 
-console.log([1,2] + 5);         
-console.log(typeof ([1,2] + 5));
+    const data = await response.json();
 
+    allProducts = data;
 
-// ==========================================
-// Task 2 – Implicit Type Casting
-// ==========================================
+    displayProducts(allProducts);
 
-console.log("===== Task 2 =====");
+    message.innerText = "";
 
-// String + Number
-let ex1 = "Age: " + 25;
-console.log(ex1);
-console.log(typeof ex1);
-
-// Boolean + Number
-let ex2 = true + 10;
-console.log(ex2);
-console.log(typeof ex2);
-
-// Array + String
-let ex3 = [1,2,3] + " Numbers";
-console.log(ex3);
-console.log(typeof ex3);
-
-// Object + Number
-let ex4 = {} + 5;
-console.log(ex4);
-console.log(typeof ex4);
-
-// Null + Number
-let ex5 = null + 20;
-console.log(ex5);
-console.log(typeof ex5);
-
-
-// ==========================================
-// Task 3 – Explicit Type Casting
-// ==========================================
-
-console.log("===== Task 3 =====");
-
-console.log(Number("500"));     
-console.log(Number(true));      
-console.log(Number(false));     
-console.log(Number(null));      
-console.log(Number("abc"));     
-console.log(Number([100]));     
-
-
-// ==========================================
-// Task 4 – Boolean Constructor
-// ==========================================
-
-console.log("===== Task 4 =====");
-
-console.log(Boolean(""));           
-console.log(Boolean("javascript")); 
-console.log(Boolean(0));            
-console.log(Boolean(1));            
-console.log(Boolean(null));         
-console.log(Boolean(undefined));    
-console.log(Boolean([]));           
-console.log(Boolean({}));           
-
-
-// ==========================================
-// Task 5 – Student Pass or Fail
-// ==========================================
-
-console.log("===== Task 5 =====");
-
-let mark = 45;
-
-if (mark > 35) {
-  console.log("Pass");
-} else {
-  console.log("Fail");
+  } catch (error) {
+    message.innerText = "Error Fetching Data";
+    console.log(error);
+  }
 }
 
+// Display Products
+function displayProducts(products) {
 
-// ==========================================
-// Task 6 – Voting Eligibility
-// ==========================================
+  productsContainer.innerHTML = "";
 
-console.log("===== Task 6 =====");
+  products.forEach((product) => {
 
-let age = 20;
+    const card = document.createElement("div");
+    card.classList.add("product-card");
 
-if (age >= 18) {
-  console.log("Eligible");
-} else {
-  console.log("Not Eligible");
+    card.innerHTML = `
+      <img src="${product.image}" alt="${product.title}">
+
+      <h3>${product.title.slice(0, 20)}...</h3>
+
+      <p>${product.description.slice(0, 50)}...</p>
+
+      <div class="price">$${product.price}</div>
+
+      <div class="btn-group">
+        <button class="add-btn" onclick="addToCart(${product.id})">
+          Add To Cart
+        </button>
+
+        <button class="remove-btn" onclick="removeFromCart(${product.id})">
+          Remove
+        </button>
+      </div>
+    `;
+
+    productsContainer.appendChild(card);
+  });
 }
 
+// Search Feature
+searchInput.addEventListener("input", () => {
 
-// ==========================================
-// Task 7 – Greatest Number
-// ==========================================
+  const searchValue = searchInput.value.toLowerCase();
 
-console.log("===== Task 7 =====");
+  const filteredProducts = allProducts.filter((product) =>
+    product.title.toLowerCase().includes(searchValue)
+  );
 
-let a = 50;
-let b = 80;
-let c = 30;
+  displayProducts(filteredProducts);
+});
 
-if (a > b && a > c) {
-  console.log(a + " is greatest");
-} else if (b > a && b > c) {
-  console.log(b + " is greatest");
-} else {
-  console.log(c + " is greatest");
+// Category Filter
+const categoryButtons = document.querySelectorAll(".category-btn");
+
+categoryButtons.forEach((button) => {
+
+  button.addEventListener("click", () => {
+
+    const category = button.dataset.category;
+
+    if (category === "all") {
+      displayProducts(allProducts);
+    } else {
+
+      const filteredCategory = allProducts.filter(
+        (product) => product.category === category
+      );
+
+      displayProducts(filteredCategory);
+    }
+  });
+});
+
+// Add To Cart
+function addToCart(id) {
+
+  const product = allProducts.find((item) => item.id === id);
+
+  cart.push(product);
+
+  updateCart();
 }
 
+// Remove From Cart
+function removeFromCart(id) {
 
-// ==========================================
-// Task 8 – Traffic Light System
-// ==========================================
+  const index = cart.findIndex((item) => item.id === id);
 
-console.log("===== Task 8 =====");
-
-let signal = "red";
-
-switch(signal) {
-  case "red":
-    console.log("Stop");
-    break;
-
-  case "yellow":
-    console.log("Ready");
-    break;
-
-  case "green":
-    console.log("Go");
-    break;
-
-  default:
-    console.log("Invalid Signal");
-}
-
-
-// ==========================================
-// Task 9 – Login System
-// ==========================================
-
-console.log("===== Task 9 =====");
-
-let username = "admin";
-let password = "1234";
-
-if (username === "admin") {
-
-  if (password === "1234") {
-    console.log("Login Success");
-  } else {
-    console.log("Invalid Password");
+  if (index !== -1) {
+    cart.splice(index, 1);
   }
 
-} else {
-  console.log("Invalid Username");
+  updateCart();
 }
 
+// Update Cart
+function updateCart() {
 
-// ==========================================
-// Task 10 – Session Finder
-// ==========================================
+  cartCount.innerText = cart.length;
 
-console.log("===== Task 10 =====");
+  cartItems.innerHTML = "";
 
-let hour = 14;
+  let total = 0;
 
-if (hour >= 1 && hour <= 12) {
-  console.log("Morning");
+  cart.forEach((item) => {
 
-} else if (hour >= 13 && hour <= 15) {
-  console.log("Afternoon");
+    total += item.price;
 
-} else if (hour >= 16 && hour <= 19) {
-  console.log("Evening");
+    const div = document.createElement("div");
 
-} else if (hour >= 20 && hour <= 24) {
-  console.log("Night");
+    div.classList.add("cart-item");
 
-} else {
-  console.log("Invalid Hour");
+    div.innerHTML = `
+      <span>${item.title.slice(0, 20)}...</span>
+      <span>$${item.price}</span>
+    `;
+
+    cartItems.appendChild(div);
+  });
+
+  totalPrice.innerText = `Total = $${total.toFixed(2)}`;
 }
 
-
-// ==========================================
-// Bonus Challenge 🔥
-// ==========================================
-
-console.log("===== Bonus Challenge =====");
-
-console.log(true + true);       
-console.log("5" - 2);           
-console.log("5" + 2);           
-console.log(null + 1);          
-console.log(undefined + 1);     
-console.log(Boolean(" "));      
-console.log(Number(true));      
+// Initial Fetch
+fetchProducts();
